@@ -5,6 +5,9 @@
     <self_collide>false</self_collide>
     <static>false</static>
     <link name="base_link">
+	  <!-- Explicit dynamic settings, as used by the v1.16 x500 GZ base link. -->
+	  <gravity>true</gravity>
+	  <velocity_decay/>
       <inertial>
         <!-- Measured all-up mass: 305.0 g airframe + 313.7 g 4S 3300 mAh battery. -->
         <!-- 4 x 19.2 g measured motor/prop assemblies are represented by the rotor links below. -->
