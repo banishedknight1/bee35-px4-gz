@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <sdf version="1.9">
   <world name="bee35_preview">
-    <!-- Gazebo 8's default server configuration does not include Sensors. -->
+    <!-- Explicit world systems make the preview self-contained on Gazebo 8. -->
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
     <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors"/>
     <physics type="ode"><max_step_size>0.004</max_step_size><real_time_factor>1.0</real_time_factor></physics>
     <gravity>0 0 -9.8</gravity>

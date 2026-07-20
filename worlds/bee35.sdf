@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <sdf version="1.9">
   <world name="bee35">
+    <!-- Explicit world systems keep PX4 startup independent of server.config discovery. -->
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
     <!-- Required for the IMU, magnetometer, barometer, and GPS in bee35/model.sdf. -->
     <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors"/>
     <physics type="ode"><max_step_size>0.004</max_step_size><real_time_factor>1.0</real_time_factor><real_time_update_rate>250</real_time_update_rate></physics>
