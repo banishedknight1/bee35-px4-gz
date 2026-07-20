@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sdf version="1.9">
+  <model name="bee35">
+    <!-- Antenna and orange marker define the vehicle front as +X. -->
+    <self_collide>false</self_collide>
+    <static>false</static>
+    <link name="base_link">
+      <inertial>
+        <!-- Measured all-up mass: 305.0 g airframe + 313.7 g 4S 3300 mAh battery. -->
+        <!-- 4 x 19.2 g measured motor/prop assemblies are represented by the rotor links below. -->
+        <!-- Base residual: (0.3050 - 4 * 0.0192) + 0.3137 = 0.5419 kg. -->
+        <!-- These base inertias retain the handoff aggregate target after rotor offset/local inertia. -->
+        <!-- The rotor local inertia is an explicit provisional estimate until it is measured. -->
+        <mass>0.5419</mass>
+        <inertia><ixx>0.00271781</ixx><ixy>0</ixy><ixz>0</ixz><iyy>0.00271781</iyy><iyz>0</iyz><izz>0.0045266</izz></inertia>
+      </inertial>
+
+      <visual name="bottom_plate"><pose>0 0 -0.010 0 0 0</pose><geometry><cylinder><radius>0.040</radius><length>0.003</length></cylinder></geometry><material><diffuse>0.045 0.050 0.055 1</diffuse></material></visual>
+      <visual name="top_plate"><pose>0 0 0.018 0 0 0</pose><geometry><cylinder><radius>0.036</radius><length>0.003</length></cylinder></geometry><material><diffuse>0.055 0.060 0.065 1</diffuse></material></visual>
+      <visual name="flight_controller"><pose>0 0 0.022 0 0 0</pose><geometry><box><size>0.030 0.030 0.006</size></box></geometry><material><diffuse>0.12 0.16 0.13 1</diffuse></material></visual>
+      <!-- Provisional 4S 3300 mAh pack envelope: 100 x 35 x 30 mm. It is rigidly attached to base_link. -->
+      <visual name="battery_4s_3300"><pose>0 0 0.041 0 0 0</pose><geometry><box><size>0.100 0.035 0.030</size></box></geometry><material><diffuse>0.08 0.16 0.42 1</diffuse><specular>0.12 0.12 0.12 1</specular></material></visual>
+      <visual name="battery_strap_front"><pose>-0.020 0 0.057 0 0 0</pose><geometry><box><size>0.006 0.042 0.002</size></box></geometry><material><diffuse>0.08 0.08 0.08 1</diffuse></material></visual>
+      <visual name="battery_strap_rear"><pose>0.020 0 0.057 0 0 0</pose><geometry><box><size>0.006 0.042 0.002</size></box></geometry><material><diffuse>0.08 0.08 0.08 1</diffuse></material></visual>
+
+      <!-- Arm end-points are the requested +/-54.093 mm motor centres. -->
+      <visual name="arm_front_left"><pose>0.0270465 0.0270465 0.002 0 0 0.785398163</pose><geometry><box><size>0.078 0.012 0.008</size></box></geometry><material><diffuse>0.07 0.075 0.08 1</diffuse></material></visual>
+      <visual name="arm_front_right"><pose>0.0270465 -0.0270465 0.002 0 0 -0.785398163</pose><geometry><box><size>0.078 0.012 0.008</size></box></geometry><material><diffuse>0.07 0.075 0.08 1</diffuse></material></visual>
+      <visual name="arm_rear_left"><pose>-0.0270465 0.0270465 0.002 0 0 -0.785398163</pose><geometry><box><size>0.078 0.012 0.008</size></box></geometry><material><diffuse>0.07 0.075 0.08 1</diffuse></material></visual>
+      <visual name="arm_rear_right"><pose>-0.0270465 -0.0270465 0.002 0 0 0.785398163</pose><geometry><box><size>0.078 0.012 0.008</size></box></geometry><material><diffuse>0.07 0.075 0.08 1</diffuse></material></visual>
+
+      <!-- One mesh is instanced four times on this single link. It is a 105 mm OD, 93 mm ID, 10 mm high annular guard. -->
+      <visual name="guard_front_left"><pose>0.054093 0.054093 0.006 0 0 0</pose><geometry><mesh><uri>model://bee35/meshes/guard_ring.obj</uri></mesh></geometry><material><diffuse>0.11 0.12 0.13 1</diffuse><specular>0.12 0.12 0.12 1</specular></material></visual>
+      <visual name="guard_front_right"><pose>0.054093 -0.054093 0.006 0 0 0</pose><geometry><mesh><uri>model://bee35/meshes/guard_ring.obj</uri></mesh></geometry><material><diffuse>0.11 0.12 0.13 1</diffuse><specular>0.12 0.12 0.12 1</specular></material></visual>
+      <visual name="guard_rear_left"><pose>-0.054093 0.054093 0.006 0 0 0</pose><geometry><mesh><uri>model://bee35/meshes/guard_ring.obj</uri></mesh></geometry><material><diffuse>0.11 0.12 0.13 1</diffuse><specular>0.12 0.12 0.12 1</specular></material></visual>
+      <visual name="guard_rear_right"><pose>-0.054093 -0.054093 0.006 0 0 0</pose><geometry><mesh><uri>model://bee35/meshes/guard_ring.obj</uri></mesh></geometry><material><diffuse>0.11 0.12 0.13 1</diffuse><specular>0.12 0.12 0.12 1</specular></material></visual>
+
+      <!-- Simplified HQD90-3 propellers: three low-profile blades, 45 mm tip radius, per motor. -->
+      <visual name="motor_front_left"><pose>0.054093 0.054093 0.016 0 0 0</pose><geometry><cylinder><radius>0.010</radius><length>0.014</length></cylinder></geometry><material><diffuse>0.12 0.12 0.13 1</diffuse></material></visual>
+      <visual name="motor_front_right"><pose>0.054093 -0.054093 0.016 0 0 0</pose><geometry><cylinder><radius>0.010</radius><length>0.014</length></cylinder></geometry><material><diffuse>0.12 0.12 0.13 1</diffuse></material></visual>
+      <visual name="motor_rear_left"><pose>-0.054093 0.054093 0.016 0 0 0</pose><geometry><cylinder><radius>0.010</radius><length>0.014</length></cylinder></geometry><material><diffuse>0.12 0.12 0.13 1</diffuse></material></visual>
+      <visual name="motor_rear_right"><pose>-0.054093 -0.054093 0.016 0 0 0</pose><geometry><cylinder><radius>0.010</radius><length>0.014</length></cylinder></geometry><material><diffuse>0.12 0.12 0.13 1</diffuse></material></visual>
+
+      <visual name="front_antenna"><pose>0.038 0 0.043 0 1.570796327 0</pose><geometry><cylinder><radius>0.0015</radius><length>0.045</length></cylinder></geometry><material><diffuse>0.95 0.18 0.04 1</diffuse></material></visual>
+      <visual name="front_marker"><pose>0.044 0 0.022 0 0 0</pose><geometry><box><size>0.018 0.010 0.003</size></box></geometry><material><diffuse>0.95 0.18 0.04 1</diffuse></material></visual>
+
+      <sensor name="imu_sensor" type="imu"><always_on>1</always_on><update_rate>250</update_rate></sensor>
+      <sensor name="magnetometer_sensor" type="magnetometer"><always_on>1</always_on><update_rate>100</update_rate></sensor>
+      <sensor name="air_pressure_sensor" type="air_pressure"><always_on>1</always_on><update_rate>50</update_rate></sensor>
+      <sensor name="navsat_sensor" type="navsat"><always_on>1</always_on><update_rate>30</update_rate></sensor>
+
+      <!-- Low-cost collision: no propeller collision; box segments preserve each guard opening without mesh physics. -->
+      <collision name="central_collision"><pose>0 0 0.004 0 0 0</pose><geometry><cylinder><radius>0.040</radius><length>0.028</length></cylinder></geometry></collision>
+      <collision name="battery_collision"><pose>0 0 0.041 0 0 0</pose><geometry><box><size>0.100 0.035 0.030</size></box></geometry></collision>
+      <collision name="arm_fl_collision"><pose>0.0270465 0.0270465 0.002 0 0 0.785398163</pose><geometry><box><size>0.078 0.012 0.008</size></box></geometry></collision>
+      <collision name="arm_fr_collision"><pose>0.0270465 -0.0270465 0.002 0 0 -0.785398163</pose><geometry><box><size>0.078 0.012 0.008</size></box></geometry></collision>
+      <collision name="arm_rl_collision"><pose>-0.0270465 0.0270465 0.002 0 0 -0.785398163</pose><geometry><box><size>0.078 0.012 0.008</size></box></geometry></collision>
+      <collision name="arm_rr_collision"><pose>-0.0270465 -0.0270465 0.002 0 0 0.785398163</pose><geometry><box><size>0.078 0.012 0.008</size></box></geometry></collision>
+      <collision name="guard_fl_xp"><pose>0.103593 0.054093 0.006 0 0 0</pose><geometry><box><size>0.006 0.035 0.010</size></box></geometry></collision>
+      <collision name="guard_fl_xn"><pose>0.004593 0.054093 0.006 0 0 0</pose><geometry><box><size>0.006 0.035 0.010</size></box></geometry></collision>
+      <collision name="guard_fl_yp"><pose>0.054093 0.103593 0.006 0 0 0</pose><geometry><box><size>0.035 0.006 0.010</size></box></geometry></collision>
+      <collision name="guard_fl_yn"><pose>0.054093 0.004593 0.006 0 0 0</pose><geometry><box><size>0.035 0.006 0.010</size></box></geometry></collision>
+      <collision name="guard_fr_xp"><pose>0.103593 -0.054093 0.006 0 0 0</pose><geometry><box><size>0.006 0.035 0.010</size></box></geometry></collision>
+      <collision name="guard_fr_xn"><pose>0.004593 -0.054093 0.006 0 0 0</pose><geometry><box><size>0.006 0.035 0.010</size></box></geometry></collision>
+      <collision name="guard_fr_yp"><pose>0.054093 -0.004593 0.006 0 0 0</pose><geometry><box><size>0.035 0.006 0.010</size></box></geometry></collision>
+      <collision name="guard_fr_yn"><pose>0.054093 -0.103593 0.006 0 0 0</pose><geometry><box><size>0.035 0.006 0.010</size></box></geometry></collision>
+      <collision name="guard_rl_xp"><pose>-0.004593 0.054093 0.006 0 0 0</pose><geometry><box><size>0.006 0.035 0.010</size></box></geometry></collision>
+      <collision name="guard_rl_xn"><pose>-0.103593 0.054093 0.006 0 0 0</pose><geometry><box><size>0.006 0.035 0.010</size></box></geometry></collision>
+      <collision name="guard_rl_yp"><pose>-0.054093 0.103593 0.006 0 0 0</pose><geometry><box><size>0.035 0.006 0.010</size></box></geometry></collision>
+      <collision name="guard_rl_yn"><pose>-0.054093 0.004593 0.006 0 0 0</pose><geometry><box><size>0.035 0.006 0.010</size></box></geometry></collision>
+      <collision name="guard_rr_xp"><pose>-0.004593 -0.054093 0.006 0 0 0</pose><geometry><box><size>0.006 0.035 0.010</size></box></geometry></collision>
+      <collision name="guard_rr_xn"><pose>-0.103593 -0.054093 0.006 0 0 0</pose><geometry><box><size>0.006 0.035 0.010</size></box></geometry></collision>
+      <collision name="guard_rr_yp"><pose>-0.054093 -0.004593 0.006 0 0 0</pose><geometry><box><size>0.035 0.006 0.010</size></box></geometry></collision>
+      <collision name="guard_rr_yn"><pose>-0.054093 -0.103593 0.006 0 0 0</pose><geometry><box><size>0.035 0.006 0.010</size></box></geometry></collision>
+    </link>
+
+    <!-- Rotor order matches the v1.16 x500 GZ model: 0/1 are CCW, 2/3 are CW. -->
+    <!-- Each measured motor and HQD90-3 propeller assembly weighs 19.2 g. -->
+    <!-- Local rotor inertia is provisional; obtain it from CAD or a pendulum/bifilar measurement. -->
+    <link name="rotor_0"><pose>0.054093 -0.054093 0.026 0 0 0</pose><gravity>false</gravity><self_collide>false</self_collide><inertial><mass>0.0192</mass><inertia><ixx>3e-06</ixx><iyy>3e-06</iyy><izz>6e-06</izz></inertia></inertial><visual name="prop"><geometry><mesh><uri>model://bee35/meshes/prop_3blade.obj</uri></mesh></geometry><material><diffuse>0.20 0.20 0.22 0.7</diffuse></material><transparency>0.25</transparency></visual></link>
+    <link name="rotor_1"><pose>-0.054093 0.054093 0.026 0 0 1.047197551</pose><gravity>false</gravity><self_collide>false</self_collide><inertial><mass>0.0192</mass><inertia><ixx>3e-06</ixx><iyy>3e-06</iyy><izz>6e-06</izz></inertia></inertial><visual name="prop"><geometry><mesh><uri>model://bee35/meshes/prop_3blade.obj</uri></mesh></geometry><material><diffuse>0.20 0.20 0.22 0.7</diffuse></material><transparency>0.25</transparency></visual></link>
+    <link name="rotor_2"><pose>0.054093 0.054093 0.026 0 0 1.047197551</pose><gravity>false</gravity><self_collide>false</self_collide><inertial><mass>0.0192</mass><inertia><ixx>3e-06</ixx><iyy>3e-06</iyy><izz>6e-06</izz></inertia></inertial><visual name="prop"><geometry><mesh><uri>model://bee35/meshes/prop_3blade.obj</uri></mesh></geometry><material><diffuse>0.20 0.20 0.22 0.7</diffuse></material><transparency>0.25</transparency></visual></link>
+    <link name="rotor_3"><pose>-0.054093 -0.054093 0.026 0 0 0</pose><gravity>false</gravity><self_collide>false</self_collide><inertial><mass>0.0192</mass><inertia><ixx>3e-06</ixx><iyy>3e-06</iyy><izz>6e-06</izz></inertia></inertial><visual name="prop"><geometry><mesh><uri>model://bee35/meshes/prop_3blade.obj</uri></mesh></geometry><material><diffuse>0.20 0.20 0.22 0.7</diffuse></material><transparency>0.25</transparency></visual></link>
+    <joint name="rotor_0_joint" type="revolute"><parent>base_link</parent><child>rotor_0</child><axis><xyz>0 0 1</xyz><limit><lower>-1e+16</lower><upper>1e+16</upper></limit></axis></joint>
+    <joint name="rotor_1_joint" type="revolute"><parent>base_link</parent><child>rotor_1</child><axis><xyz>0 0 1</xyz><limit><lower>-1e+16</lower><upper>1e+16</upper></limit></axis></joint>
+    <joint name="rotor_2_joint" type="revolute"><parent>base_link</parent><child>rotor_2</child><axis><xyz>0 0 1</xyz><limit><lower>-1e+16</lower><upper>1e+16</upper></limit></axis></joint>
+    <joint name="rotor_3_joint" type="revolute"><parent>base_link</parent><child>rotor_3</child><axis><xyz>0 0 1</xyz><limit><lower>-1e+16</lower><upper>1e+16</upper></limit></axis></joint>
+
+    <!-- PROVISIONAL propulsion parameters. They are constrained at hover only, not inferred from the 2400 KV rating. -->
+    <!-- With SIM_GZ_EC_MIN/MAX 150/1000, k_f=6.78e-6 yields about 1.49 N per motor at u=0.38. -->
+    <plugin filename="gz-sim-multicopter-motor-model-system" name="gz::sim::systems::MulticopterMotorModel"><jointName>rotor_0_joint</jointName><linkName>rotor_0</linkName><turningDirection>ccw</turningDirection><timeConstantUp>0.0125</timeConstantUp><timeConstantDown>0.025</timeConstantDown><maxRotVelocity>1000</maxRotVelocity><motorConstant>6.78e-06</motorConstant><momentConstant>0.016</momentConstant><commandSubTopic>command/motor_speed</commandSubTopic><motorNumber>0</motorNumber><rotorDragCoefficient>8.06428e-05</rotorDragCoefficient><rollingMomentCoefficient>1e-06</rollingMomentCoefficient><rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim><motorType>velocity</motorType></plugin>
+    <plugin filename="gz-sim-multicopter-motor-model-system" name="gz::sim::systems::MulticopterMotorModel"><jointName>rotor_1_joint</jointName><linkName>rotor_1</linkName><turningDirection>ccw</turningDirection><timeConstantUp>0.0125</timeConstantUp><timeConstantDown>0.025</timeConstantDown><maxRotVelocity>1000</maxRotVelocity><motorConstant>6.78e-06</motorConstant><momentConstant>0.016</momentConstant><commandSubTopic>command/motor_speed</commandSubTopic><motorNumber>1</motorNumber><rotorDragCoefficient>8.06428e-05</rotorDragCoefficient><rollingMomentCoefficient>1e-06</rollingMomentCoefficient><rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim><motorType>velocity</motorType></plugin>
+    <plugin filename="gz-sim-multicopter-motor-model-system" name="gz::sim::systems::MulticopterMotorModel"><jointName>rotor_2_joint</jointName><linkName>rotor_2</linkName><turningDirection>cw</turningDirection><timeConstantUp>0.0125</timeConstantUp><timeConstantDown>0.025</timeConstantDown><maxRotVelocity>1000</maxRotVelocity><motorConstant>6.78e-06</motorConstant><momentConstant>0.016</momentConstant><commandSubTopic>command/motor_speed</commandSubTopic><motorNumber>2</motorNumber><rotorDragCoefficient>8.06428e-05</rotorDragCoefficient><rollingMomentCoefficient>1e-06</rollingMomentCoefficient><rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim><motorType>velocity</motorType></plugin>
+    <plugin filename="gz-sim-multicopter-motor-model-system" name="gz::sim::systems::MulticopterMotorModel"><jointName>rotor_3_joint</jointName><linkName>rotor_3</linkName><turningDirection>cw</turningDirection><timeConstantUp>0.0125</timeConstantUp><timeConstantDown>0.025</timeConstantDown><maxRotVelocity>1000</maxRotVelocity><motorConstant>6.78e-06</motorConstant><momentConstant>0.016</momentConstant><commandSubTopic>command/motor_speed</commandSubTopic><motorNumber>3</motorNumber><rotorDragCoefficient>8.06428e-05</rotorDragCoefficient><rollingMomentCoefficient>1e-06</rollingMomentCoefficient><rotorVelocitySlowdownSim>10</rotorVelocitySlowdownSim><motorType>velocity</motorType></plugin>
+  </model>
+</sdf>
